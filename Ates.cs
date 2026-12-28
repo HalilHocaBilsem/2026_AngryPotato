@@ -6,8 +6,9 @@ public class Ates : MonoBehaviour
 
     public GameObject Patates;
     public float FirlatmaGucu;
-
     public int KalanPatates = 3;
+
+    public TMPro.TMP_Text BilgiAlani;
 
     void Update()
     {
@@ -25,6 +26,8 @@ public class Ates : MonoBehaviour
 
                 KalanPatates--;
             }
+
+            BilgiAlani.text = "Kalan Patates: " + KalanPatates.ToString();
         }
         
     }
