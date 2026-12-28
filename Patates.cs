@@ -1,32 +1,30 @@
+using System;
 using UnityEngine;
-using UnityEngine.InputSystem;
 
-public class Ates : MonoBehaviour
+public class Patates : MonoBehaviour
 {
+    DateTime OlusmaZamani;
+    public int YokOlmaSuresi = 3;
 
-    public GameObject Patates;
-    public float FirlatmaGucu;
-
-    public int KalanPatates = 3;
-
+    void Start()
+    {
+        OlusmaZamani = DateTime.Now;
+    }
+   
     void Update()
     {
-        if (Mouse.current.leftButton.wasPressedThisFrame)
+        if (DateTime.Now > OlusmaZamani.AddSeconds(YokOlmaSuresi))
         {
-            if (KalanPatates > 0)
-            {
-                var yeniPate = Instantiate(Patates);
-
-                Rigidbody2D rb = yeniPate.GetComponent<Rigidbody2D>();
-                yeniPate.transform.position = this.transform.position;
-                rb.angularVelocity = 0;
-                rb.linearVelocity = Vector2.zero;
-                rb.AddForce(this.transform.right * FirlatmaGucu, ForceMode2D.Impulse);
-
-                KalanPatates--;
-            }
+            Destroy(this.gameObject);
         }
+    }
 
-        
+    private void OnCollisionEnter2D(Collision2D collision)
+    {
+        if(collision.collider.tag=="kostebek")
+        {
+            Destroy(collision.collider.gameObject);
+        }
     }
 }
+
